@@ -1,0 +1,11 @@
+panel,season_or_partition,group,n_waves,n_examples,epiestim_rmse,epiestim_ci_low,epiestim_ci_high,persist_rmse,persist_ci_low,persist_ci_high
+A,2017-18,Development,12,266,,,,,
+A,2018-19,Development,12,266,,,,,
+A,2019-20,Development,12,266,,,,,
+A,2021-22,Development,12,267,,,,,
+A,2022-23,Development,12,267,,,,,
+A,2023-24,Validation,13,559,,,,,
+A,2024-25,Confirmatory,13,0,,,,,
+A,2025-26,Confirmatory,9,0,,,,,
+B,Development,All,60,1332,1.3800,1.0887,1.4259,1.5155,1.1774,1.5516
+B,Validation,All,13,559,1.1518,0.7686,1.3140,1.2691,0.8737,1.4714

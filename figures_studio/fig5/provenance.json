@@ -1,0 +1,28 @@
+{
+  "stem": "fig5",
+  "preset": "ieee_journal",
+  "style_version": "V2_LaTeX_Serif_Ortho",
+  "generated_utc": "2026-12-08T18:59:35.582684+00:00",
+  "dpi_png": 600,
+  "outputs": {
+    "pdf": {
+      "file": "fig5.pdf",
+      "sha256": "2c857d51ace6b5c04f0f5fa088a0a68d46bb82b9d543867386b7ef200e639b0b"
+    },
+    "svg": {
+      "file": "fig5.svg",
+      "sha256": "7d681629659c8ede78cd141688af3476ba3a8e6f5cdbb07f32615d730e467aea"
+    },
+    "png": {
+      "file": "fig5.png",
+      "sha256": "92fb90942ec8d2a37cc4fdfe4c6123cfa39fcda5735fb150e555421448abbcea"
+    }
+  },
+  "source_csvs": [
+    {
+      "path": "real_influenza_split_summary.csv",
+      "sha256": "a41578eb1ce605148b885cee7e6d3b5cb9fd9196071600d82756ff9e4e51a0b1"
+    }
+  ],
+  "notes": "CDC/Delphi influenza temporal partition and two-week forecast RMSE comparison (confirmatory partition unopened)."
+}

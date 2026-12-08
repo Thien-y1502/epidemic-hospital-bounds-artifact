@@ -1,0 +1,9 @@
+{
+  "source_CSV_SHA256": {
+    "SOURCE_confirmatory_method_rows.csv": "cf863e6a79a70e12e0d59591df6e53ba54b6b3ae730b92133d8ad20fd4734ade",
+    "SOURCE_confirmatory_summary.csv": "13a41b1119857cdfade62ba82f56d47b3b0969a5b151f3b758bac6ff00ef8af8",
+    "SOURCE_confirmatory_diagnostics.csv": "3c21d9396be3985774584465c63b7eeed88c693513ec524513fd2cff702a7b06"
+  },
+  "render_tool": "matplotlib; vector PDF; equations for Bratu sensitivity",
+  "figure_scripts": "make_figures.py"
+}

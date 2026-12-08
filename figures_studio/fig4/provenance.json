@@ -1,0 +1,28 @@
+{
+  "stem": "fig4",
+  "preset": "ieee_journal",
+  "style_version": "V2_LaTeX_Serif_Ortho",
+  "generated_utc": "2026-12-08T18:59:35.022527+00:00",
+  "dpi_png": 600,
+  "outputs": {
+    "pdf": {
+      "file": "fig4.pdf",
+      "sha256": "bc7a4ba3765c83d75b2c4a9ebbb814c53a1f442d5e7afd8bc8197bd95ec69d10"
+    },
+    "svg": {
+      "file": "fig4.svg",
+      "sha256": "113bdd719e685d62064eab9dcc95878820de6c63e843c68abd1da04864e20aaf"
+    },
+    "png": {
+      "file": "fig4.png",
+      "sha256": "603ad3221d74321e043ec4751333a2364ca90210265f4e7410c43f689195883a"
+    }
+  },
+  "source_csvs": [
+    {
+      "path": "SOURCE_confirmatory_method_rows.csv",
+      "sha256": "cf863e6a79a70e12e0d59591df6e53ba54b6b3ae730b92133d8ad20fd4734ade"
+    }
+  ],
+  "notes": "Per-wave selected intervention levels across all 105 test waves and nominal 21-day cost ECDFs."
+}

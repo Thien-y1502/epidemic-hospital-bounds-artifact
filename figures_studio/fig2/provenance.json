@@ -1,0 +1,28 @@
+{
+  "stem": "fig2",
+  "preset": "ieee_journal",
+  "style_version": "V2_LaTeX_Serif_Ortho",
+  "generated_utc": "2026-12-08T18:59:33.477396+00:00",
+  "dpi_png": 600,
+  "outputs": {
+    "pdf": {
+      "file": "fig2.pdf",
+      "sha256": "ead6099a052ea9c0b4e20d6c1aa2c11f284590f4d04ee9e5707228983e77ab99"
+    },
+    "svg": {
+      "file": "fig2.svg",
+      "sha256": "a93badc3b8f803123c3405a191953717eb3d28c53527ebcd7b226afbd68cd861"
+    },
+    "png": {
+      "file": "fig2.png",
+      "sha256": "270ae1b6a7eebac39e8c76157b1c839d1ce7b3044adac2ad49a3e28e8fde45b9"
+    }
+  },
+  "source_csvs": [
+    {
+      "path": "SOURCE_confirmatory_summary.csv",
+      "sha256": "13a41b1119857cdfade62ba82f56d47b3b0969a5b151f3b758bac6ff00ef8af8"
+    }
+  ],
+  "notes": "Capacity exceedance with 95% Wilson intervals and safety-cost trade-off across 105 synthetic waves."
+}

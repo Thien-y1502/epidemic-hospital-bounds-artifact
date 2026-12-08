@@ -1,0 +1,24 @@
+{
+  "title": "Calibrated Latent-Transmission Sets and Positive-System Hospitalization Bounds: Reproducibility Code, Benchmark Data, and Vector Figures (v1.0.0)",
+  "description": "Reproducibility archive, CSV provenance, and publication-grade figures for wave-level calibrated hospital-capacity verification under partial epidemic observability.",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "MIT",
+  "version": "1.0.0",
+  "keywords": [
+    "epidemic-control",
+    "conformal-calibration",
+    "positive-systems",
+    "hospital-capacity"
+  ],
+  "creators": [
+    {
+      "name": "Nguyen, Minh Tuan",
+      "affiliation": "Posts and Telecommunications Institute of Technology (PTIT)"
+    },
+    {
+      "name": "Bui, Phi Hung",
+      "affiliation": "Posts and Telecommunications Institute of Technology (PTIT)"
+    }
+  ]
+}

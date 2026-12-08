@@ -1,0 +1,28 @@
+{
+  "stem": "fig3",
+  "preset": "ieee_journal",
+  "style_version": "V2_LaTeX_Serif_Ortho",
+  "generated_utc": "2026-12-08T18:59:34.292938+00:00",
+  "dpi_png": 600,
+  "outputs": {
+    "pdf": {
+      "file": "fig3.pdf",
+      "sha256": "c6a724f5eba47bc3b2f0be41ecafbfbca3581b20e6332636ef1b49674d05505f"
+    },
+    "svg": {
+      "file": "fig3.svg",
+      "sha256": "54983adf743ff634b58cce46b2e63d564c81b1bf9c8eaa8a6db51761b0d7c762"
+    },
+    "png": {
+      "file": "fig3.png",
+      "sha256": "7332f019670aeeb1b1acc63e0833bf02488723cf26d0dfa692dc432929b8bacb"
+    }
+  },
+  "source_csvs": [
+    {
+      "path": "SOURCE_confirmatory_summary.csv",
+      "sha256": "13a41b1119857cdfade62ba82f56d47b3b0969a5b151f3b758bac6ff00ef8af8"
+    }
+  ],
+  "notes": "Joint beta-plus-state containment, fallback trigger rates, and empirical separation from capacity risk."
+}
