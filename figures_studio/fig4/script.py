@@ -32,7 +32,7 @@ def load_csv(path: Path) -> List[Dict[str, str]]:
 def main() -> None:
     method_rows = load_csv(ROWS_CSV)
     preset = qk.apply_style("ieee_journal", base_font=9.5, title_font=10.0, tick_font=9.0, legend_font=8.6)
-    fig, (ax_a, ax_b) = plt.subplots(1, 2, figsize=(preset["width_2col"], 3.30), gridspec_kw={"wspace": 0.27})
+    fig, (ax_a, ax_b) = plt.subplots(1, 2, figsize=(preset["width_2col"], 3.80), gridspec_kw={"wspace": 0.27})
 
     rng = np.random.default_rng(42)
     methods_a = [
@@ -59,7 +59,7 @@ def main() -> None:
     ax_a.set_title("(a) Per-Wave Selected Actions (Black Bar: Median)", fontsize=10.0, pad=7)
     qk.style_axes(ax_a, grid="")
     ax_a.grid(True, axis="y", linestyle=":", linewidth=0.65, alpha=0.45)
-    ax_a.legend(loc="upper center", ncol=2, frameon=True, framealpha=0.94, edgecolor="#CBD5E1", fontsize=8.5)
+    ax_a.legend(loc="lower center", bbox_to_anchor=(0.5, 1.13), ncol=2, frameon=True, framealpha=0.94, edgecolor="#CBD5E1", fontsize=8.8)
 
     ecdf_methods = [
         ("proposed", "Set-aware (mean 11.31)", qk.OI["blue"], "-", 1.8),
@@ -80,9 +80,9 @@ def main() -> None:
     ax_b.set_ylim(-0.04, 1.06)
     ax_b.set_title("(b) Nominal Intervention Cost Distribution", fontsize=10.0, pad=7)
     qk.style_axes(ax_b, grid="major")
-    ax_b.legend(loc="lower right", bbox_to_anchor=(0.91, 0.03), frameon=True, framealpha=0.94, edgecolor="#CBD5E1", fontsize=8.5)
+    ax_b.legend(loc="lower center", bbox_to_anchor=(0.5, 1.13), ncol=2, frameon=True, framealpha=0.94, edgecolor="#CBD5E1", fontsize=8.6)
 
-    fig.subplots_adjust(left=0.075, right=0.985, top=0.89, bottom=0.17)
+    fig.subplots_adjust(left=0.075, right=0.985, top=0.68, bottom=0.16)
     qk.export_figure(
         fig,
         FIG_DIR / "fig4",

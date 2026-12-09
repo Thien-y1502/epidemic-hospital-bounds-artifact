@@ -37,7 +37,7 @@ def load_csv(path: Path) -> List[Dict[str, str]]:
 def main() -> None:
     summary_rows = load_csv(SUMMARY_CSV)
     preset = qk.apply_style("ieee_journal", base_font=9.5, title_font=10.0, tick_font=9.0, legend_font=8.6)
-    fig, (ax_a, ax_b) = plt.subplots(1, 2, figsize=(preset["width_2col"], 3.40), gridspec_kw={"wspace": 0.28})
+    fig, (ax_a, ax_b) = plt.subplots(1, 2, figsize=(preset["width_2col"], 3.85), gridspec_kw={"wspace": 0.28})
 
     by_rm = {(r["regime"], r["method"]): r for r in summary_rows}
     methods_a = [
@@ -78,19 +78,19 @@ def main() -> None:
     ax_a.set_xticks(x)
     ax_a.set_xticklabels(REGIME_LABELS, fontsize=8.8)
     ax_a.set_ylabel("Capacity exceedance (%)", fontsize=9.5)
-    ax_a.set_ylim(-5, 118)
+    ax_a.set_ylim(-5, 96)
     ax_a.set_title("(a) Held-Out Exceedance Rates (95% Wilson CI)", fontsize=10.0, pad=7)
     qk.style_axes(ax_a, grid="")
     ax_a.grid(True, axis="y", linestyle=":", linewidth=0.65, alpha=0.45)
-    ax_a.legend(loc="upper left", ncol=2, frameon=True, framealpha=0.94, edgecolor="#CBD5E1", fontsize=8.5)
-    qk.ortho_callout(
+    qk.add_clean_lateral_callout(
         ax_a,
-        "Set-aware: 0/30, 0/25, 0/25;\n1/25 (4.0%) combined",
         xy=(3 + offsets[0], 4.0),
-        xytext=(1.78, 69.0),
+        xytext=(2.32, 62.0),
+        text="Set-aware: 0/30, 0/25,\n0/25; 1/25 (4.0%) comb.",
         color=qk.OI["blue"],
-        mode="hv",
-        fontsize=8.5,
+        side="left",
+        shrinkB=5.0,
+        fontsize=9.0,
         bold=False,
     )
 
@@ -98,7 +98,7 @@ def main() -> None:
         ("proposed", "Set-aware", qk.OI["blue"], "o", "-"),
         ("point_mpc", "Point control", qk.OI["orange"], "s", "--"),
         ("epiestim_core", "EpiEstim core", qk.OI["vermilion"], "^", ":"),
-        ("oracle", "Oracle", qk.OI["green"], "D", "-."),
+        ("oracle", "Oracle (truth)", qk.OI["green"], "D", "-."),
         ("always_max", "Always max", qk.OI["purple"], "v", (0, (3, 1, 1, 1))),
     ]
     for m_key, label, col, marker, ls in methods_b:
@@ -125,24 +125,26 @@ def main() -> None:
             for idx_r, ((dx, dy), cx, cy) in enumerate(zip(reg_offsets, costs, viols), 1):
                 ax_b.text(cx + dx, cy + dy, str(idx_r), fontsize=8.8, fontweight="bold", color=col, ha="center", va="center")
 
-    qk.ortho_callout(
+    qk.add_clean_lateral_callout(
         ax_b,
-        "Always max\n(17.85 d, 0%)",
         xy=(17.85, 0.0),
-        xytext=(14.3, 21.0),
+        xytext=(16.5, 23.0),
+        text="Always max\n(17.85 d, 0%)",
         color=qk.OI["purple"],
-        mode="hv",
-        fontsize=8.5,
+        side="left",
+        shrinkB=5.0,
+        fontsize=9.0,
         bold=False,
     )
-    qk.ortho_callout(
+    qk.add_clean_lateral_callout(
         ax_b,
-        "Combined shift (4):\npoint & EpiEstim 72%",
         xy=(0.17, 72.0),
-        xytext=(6.4, 76.0),
+        xytext=(5.2, 69.5),
+        text="Combined shift (4):\npoint & EpiEstim 72%",
         color=qk.OI["vermilion"],
-        mode="hv",
-        fontsize=8.5,
+        side="right",
+        shrinkB=5.0,
+        fontsize=9.0,
         bold=False,
     )
 
@@ -152,9 +154,9 @@ def main() -> None:
     ax_b.set_ylim(-5, 92)
     ax_b.set_title("(b) Safety\u2013Cost Trade-Off (Regimes 1\u20134)", fontsize=10.0, pad=7)
     qk.style_axes(ax_b, grid="major")
-    ax_b.legend(loc="upper right", bbox_to_anchor=(0.99, 0.90), frameon=True, framealpha=0.94, edgecolor="#CBD5E1", fontsize=8.5)
 
-    fig.subplots_adjust(left=0.075, right=0.985, top=0.89, bottom=0.19)
+    fig.subplots_adjust(left=0.075, right=0.985, bottom=0.19)
+    qk.place_top_legend(fig, ncol=5, y=0.915, top_margin=0.77, fontsize=9.0)
     qk.export_figure(
         fig,
         FIG_DIR / "fig2",

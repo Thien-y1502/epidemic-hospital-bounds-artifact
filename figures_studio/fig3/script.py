@@ -37,7 +37,7 @@ def load_csv(path: Path) -> List[Dict[str, str]]:
 def main() -> None:
     summary_rows = load_csv(SUMMARY_CSV)
     preset = qk.apply_style("ieee_journal", base_font=9.5, title_font=10.0, tick_font=9.0, legend_font=8.6)
-    fig, (ax_a, ax_b) = plt.subplots(1, 2, figsize=(preset["width_2col"], 3.25), gridspec_kw={"wspace": 0.28})
+    fig, (ax_a, ax_b) = plt.subplots(1, 2, figsize=(preset["width_2col"], 3.70), gridspec_kw={"wspace": 0.28})
 
     prop_rows = {r["regime"]: r for r in summary_rows if r["method"] == "proposed"}
     cov = [100.0 * JOINT_COV_BY_REGIME[reg] for reg in REGIME_ORDER]
@@ -64,7 +64,7 @@ def main() -> None:
     ax_a.set_title("(a) Joint Trajectory Coverage and Fallback Rate", fontsize=10.0, pad=7)
     qk.style_axes(ax_a, grid="")
     ax_a.grid(True, axis="y", linestyle=":", linewidth=0.65, alpha=0.45)
-    ax_a.legend(loc="upper right", frameon=True, framealpha=0.92, edgecolor="#CBD5E1", fontsize=8.5)
+    ax_a.legend(loc="lower center", bbox_to_anchor=(0.5, 1.13), ncol=2, frameon=True, framealpha=0.94, edgecolor="#CBD5E1", fontsize=8.8)
 
     reg_styles = [
         ("Nominal (N)", cov[0], viol[0], qk.OI["blue"], "o", (105.5, 3.0)),
@@ -80,26 +80,27 @@ def main() -> None:
 
     ax_b.axvline(90.0, color=qk.OI["green"], linestyle="--", linewidth=1.2)
     ax_b.text(88.2, 11.4, "90% target", color=qk.OI["green"], fontsize=8.6, ha="right", va="top", fontweight="bold")
-    qk.ortho_callout(
+    qk.add_clean_lateral_callout(
         ax_b,
-        "Conservative fallback preserves\nsafety below 90% coverage",
         xy=(16.0, 4.0),
-        xytext=(56.0, 7.6),
+        xytext=(34.0, 7.6),
+        text="Conservative fallback preserves\nsafety below 90% coverage",
         color=qk.OI["black"],
-        mode="vh",
-        fontsize=8.5,
+        side="right",
+        shrinkB=5.0,
+        fontsize=9.0,
         bold=False,
     )
 
     ax_b.set_xlabel(r"Joint latent coverage ($\beta$ + state, %)", fontsize=9.5)
     ax_b.set_ylabel("Set-aware exceedance (%)", fontsize=9.5)
     ax_b.set_xlim(2, 121)
-    ax_b.set_ylim(-1.2, 16.0)
+    ax_b.set_ylim(-1.2, 14.0)
     ax_b.set_title("(b) Containment vs. Realized Capacity Risk", fontsize=10.0, pad=7)
     qk.style_axes(ax_b, grid="major")
-    ax_b.legend(loc="upper left", bbox_to_anchor=(0.01, 0.99), frameon=True, framealpha=0.94, edgecolor="#CBD5E1", fontsize=8.5, ncol=2)
+    ax_b.legend(loc="lower center", bbox_to_anchor=(0.5, 1.13), frameon=True, framealpha=0.94, edgecolor="#CBD5E1", fontsize=8.8, ncol=2)
 
-    fig.subplots_adjust(left=0.075, right=0.985, top=0.89, bottom=0.19)
+    fig.subplots_adjust(left=0.075, right=0.985, top=0.72, bottom=0.17)
     qk.export_figure(
         fig,
         FIG_DIR / "fig3",
