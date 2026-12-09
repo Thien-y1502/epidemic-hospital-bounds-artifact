@@ -1,7 +1,8 @@
 \documentclass[border=8pt]{standalone}
-\usepackage{tikz}
-\usepackage{amsmath,amssymb}
+\usepackage[T1]{fontenc}
 \usepackage{mathptmx}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
 \usetikzlibrary{positioning,calc,arrows.meta,fit}
 
 \definecolor{oiBlue}{HTML}{0072B2}
@@ -89,7 +90,7 @@
   held-out prior waves only};
 
 \node[tag, right=1.05cm of quant, align=center] (barrier) {%
-  \textbf{Information Boundary at $t_d$}\\[1pt]
+  \textbf{Information Boundary at $\boldsymbol{t_d}$}\\[1pt]
   Future $\beta_t, r_t, H_t$ withheld\\
   from deployable policy};
 
@@ -101,7 +102,7 @@
 \node[draw=oiBlue!55, dashed, line width=0.85pt, rounded corners=4pt,
       inner xsep=10pt, inner ysep=10pt,
       fit=(past)(filt)(tset)(env)(dec),
-      label={[font=\rmfamily\fontsize{9.5}{11}\selectfont, text=oiBlue]above:\textbf{Decision-Time Deployable Inference and Reachability Verification (Horizon $T = 21$ days)}}] {};
+      label={[font=\rmfamily\fontsize{9.5}{11}\selectfont, text=oiBlue]above:\textbf{Decision-Time Deployable Inference and Reachability Verification (Horizon $\boldsymbol{T = 21}$ days)}}] {};
 
 \end{tikzpicture}
 \end{document}

@@ -1,6 +1,6 @@
 {
   "title": "Calibrated Latent-Transmission Sets and Positive-System Hospitalization Bounds for Partially Observed Epidemic Intervention: Reproducibility Code, Benchmark Data, and Vector Figures (v1.0.0)",
-  "description": "Reproducible SEIHR comparison-envelope evaluation, paired exact McNemar statistics, 120-wave component ablation, and CDC/Delphi influenza interface.",
+  "description": "Reproducible artifact and V2 vector figures for Calibrated Latent-Transmission Sets and Positive-System Hospitalization Bounds.",
   "upload_type": "software",
   "access_right": "open",
   "license": "MIT",

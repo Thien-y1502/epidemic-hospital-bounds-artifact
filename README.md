@@ -2,7 +2,7 @@
 
 **Public Reproducibility Code, Benchmark Data, and Publication Figure Artifact (`v1.0.0`)**
 
-Reproducible SEIHR comparison-envelope evaluation, paired exact McNemar statistics, 120-wave component ablation, and CDC/Delphi influenza interface.
+Reproducible artifact and V2 vector figures for Calibrated Latent-Transmission Sets and Positive-System Hospitalization Bounds.
 
 ## Repository Structure
 

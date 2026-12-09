@@ -52,7 +52,8 @@ def main() -> None:
 
     for rect in b1:
         h = rect.get_height()
-        ax_a.text(rect.get_x() + rect.get_width() / 2 - 0.01, h + 1.8, f"{h:.1f}%", ha="center", va="bottom", fontsize=8.5, color=qk.OI["black"])
+        dy_off = 3.4 if abs(h - 88.0) < 1.0 else 1.8
+        ax_a.text(rect.get_x() + rect.get_width() / 2 - 0.01, h + dy_off, f"{h:.1f}%", ha="center", va="bottom", fontsize=8.5, color=qk.OI["black"])
     for rect in b2:
         h = rect.get_height()
         ax_a.text(rect.get_x() + rect.get_width() / 2 + 0.03, h + 1.8, f"{h:.1f}%", ha="center", va="bottom", fontsize=8.5, color=qk.OI["black"])
@@ -64,43 +65,44 @@ def main() -> None:
     ax_a.set_title("(a) Joint Trajectory Coverage and Fallback Rate", fontsize=10.0, pad=7)
     qk.style_axes(ax_a, grid="")
     ax_a.grid(True, axis="y", linestyle=":", linewidth=0.65, alpha=0.45)
-    ax_a.legend(loc="lower center", bbox_to_anchor=(0.5, 1.13), ncol=2, frameon=True, framealpha=0.94, edgecolor="#CBD5E1", fontsize=8.8)
+    qk.place_panel_top_legend(ax_a, ncol=2, title_above=True, fontsize=8.5)
 
     reg_styles = [
-        ("Nominal (N)", cov[0], viol[0], qk.OI["blue"], "o", (105.5, 3.0)),
+        ("Nominal (N)", cov[0], viol[0], qk.OI["blue"], "o", (98.0, 2.5)),
         (r"$\beta$ jump", cov[1], viol[1], qk.OI["green"], "s", (73.5, 1.5)),
         ("Reporting (R)", cov[2], viol[2], qk.OI["orange"], "^", (42.5, 1.5)),
-        (r"Combined ($\beta$+R)", cov[3], viol[3], qk.OI["vermilion"], "D", (18.5, 5.2)),
+        (r"Combined ($\beta$+R)", cov[3], viol[3], qk.OI["vermilion"], "D", (15.5, 1.1)),
     ]
     for name, c_val, v_val, col, mkr, (tx, ty) in reg_styles:
         ax_b.scatter([c_val], [v_val], color=col, marker=mkr, s=68, edgecolor="white", linewidth=0.9, label=name, zorder=5)
         ax_b.text(tx, ty, f"({c_val:.1f}%, {v_val:.1f}%)", fontsize=8.5, color=col, ha="center", va="bottom", fontweight="bold")
-    ax_b.plot([93.3, 105.5, 105.5], [0.0, 0.0, 2.7], color=qk.OI["blue"], linewidth=0.9, alpha=0.75)
+    ax_b.plot([93.3, 98.0, 98.0], [0.0, 0.0, 2.2], color=qk.OI["blue"], linewidth=0.9, alpha=0.75)
     ax_b.plot([88.0, 73.5, 73.5], [0.0, 0.0, 1.2], color=qk.OI["green"], linewidth=0.9, alpha=0.75)
 
     ax_b.axvline(90.0, color=qk.OI["green"], linestyle="--", linewidth=1.2)
-    ax_b.text(88.2, 11.4, "90% target", color=qk.OI["green"], fontsize=8.6, ha="right", va="top", fontweight="bold")
+    ax_b.text(88.2, 12.2, "90% target", color=qk.OI["green"], fontsize=8.6, ha="right", va="top", fontweight="bold")
     qk.add_clean_lateral_callout(
         ax_b,
         xy=(16.0, 4.0),
-        xytext=(34.0, 7.6),
+        xytext=(24.0, 8.2),
         text="Conservative fallback preserves\nsafety below 90% coverage",
         color=qk.OI["black"],
         side="right",
         shrinkB=5.0,
-        fontsize=9.0,
+        fontsize=8.6,
         bold=False,
     )
 
     ax_b.set_xlabel(r"Joint latent coverage ($\beta$ + state, %)", fontsize=9.5)
     ax_b.set_ylabel("Set-aware exceedance (%)", fontsize=9.5)
-    ax_b.set_xlim(2, 121)
+    ax_b.set_xlim(0, 108)
+    ax_b.set_xticks([0, 20, 40, 60, 80, 100])
     ax_b.set_ylim(-1.2, 14.0)
     ax_b.set_title("(b) Containment vs. Realized Capacity Risk", fontsize=10.0, pad=7)
     qk.style_axes(ax_b, grid="major")
-    ax_b.legend(loc="lower center", bbox_to_anchor=(0.5, 1.13), frameon=True, framealpha=0.94, edgecolor="#CBD5E1", fontsize=8.8, ncol=2)
+    qk.place_panel_top_legend(ax_b, ncol=2, title_above=True, fontsize=8.5)
 
-    fig.subplots_adjust(left=0.075, right=0.985, top=0.72, bottom=0.17)
+    fig.subplots_adjust(left=0.075, right=0.985, top=0.76, bottom=0.17)
     qk.export_figure(
         fig,
         FIG_DIR / "fig3",

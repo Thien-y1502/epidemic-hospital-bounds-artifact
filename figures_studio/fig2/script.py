@@ -42,7 +42,7 @@ def main() -> None:
     by_rm = {(r["regime"], r["method"]): r for r in summary_rows}
     methods_a = [
         ("proposed", "Set-aware", qk.OI["blue"], "o"),
-        ("point_mpc", "Point control", qk.OI["orange"], "s"),
+        ("point_mpc", "Point control", qk.OI["slate"], "s"),
         ("epiestim_core", "EpiEstim core", qk.OI["vermilion"], "^"),
         ("oracle", "Oracle (truth)", qk.OI["green"], "D"),
     ]
@@ -84,19 +84,19 @@ def main() -> None:
     ax_a.grid(True, axis="y", linestyle=":", linewidth=0.65, alpha=0.45)
     qk.add_clean_lateral_callout(
         ax_a,
-        xy=(3 + offsets[0], 4.0),
+        xy=(3 + offsets[0], 21.8),
         xytext=(2.32, 62.0),
         text="Set-aware: 0/30, 0/25,\n0/25; 1/25 (4.0%) comb.",
         color=qk.OI["blue"],
         side="left",
-        shrinkB=5.0,
+        shrinkB=4.0,
         fontsize=9.0,
         bold=False,
     )
 
     methods_b = [
         ("proposed", "Set-aware", qk.OI["blue"], "o", "-"),
-        ("point_mpc", "Point control", qk.OI["orange"], "s", "--"),
+        ("point_mpc", "Point control", qk.OI["slate"], "s", "--"),
         ("epiestim_core", "EpiEstim core", qk.OI["vermilion"], "^", ":"),
         ("oracle", "Oracle (truth)", qk.OI["green"], "D", "-."),
         ("always_max", "Always max", qk.OI["purple"], "v", (0, (3, 1, 1, 1))),
@@ -121,9 +121,21 @@ def main() -> None:
             zorder=4 if m_key == "proposed" else 3,
         )
         if m_key == "proposed":
-            reg_offsets = [(0.65, 5.2), (-1.35, 4.8), (0.95, 5.2), (-1.15, 10.5)]
+            reg_offsets = [(0.65, 5.2), (-1.35, 4.8), (0.95, 5.2), (-0.85, 5.4)]
             for idx_r, ((dx, dy), cx, cy) in enumerate(zip(reg_offsets, costs, viols), 1):
                 ax_b.text(cx + dx, cy + dy, str(idx_r), fontsize=8.8, fontweight="bold", color=col, ha="center", va="center")
+
+    ax_b.text(
+        0.97,
+        0.96,
+        "1: Nominal   2: $\\beta$ jump\n3: Report drop   4: Combined",
+        transform=ax_b.transAxes,
+        ha="right",
+        va="top",
+        fontsize=8.5,
+        color=qk.OI["black"],
+        bbox=dict(boxstyle="round,pad=0.25", facecolor="white", edgecolor="#CBD5E1", alpha=0.92),
+    )
 
     qk.add_clean_lateral_callout(
         ax_b,
@@ -139,7 +151,7 @@ def main() -> None:
     qk.add_clean_lateral_callout(
         ax_b,
         xy=(0.17, 72.0),
-        xytext=(5.2, 69.5),
+        xytext=(4.6, 56.0),
         text="Combined shift (4):\npoint & EpiEstim 72%",
         color=qk.OI["vermilion"],
         side="right",
@@ -155,8 +167,8 @@ def main() -> None:
     ax_b.set_title("(b) Safety\u2013Cost Trade-Off (Regimes 1\u20134)", fontsize=10.0, pad=7)
     qk.style_axes(ax_b, grid="major")
 
-    fig.subplots_adjust(left=0.075, right=0.985, bottom=0.19)
-    qk.place_top_legend(fig, ncol=5, y=0.915, top_margin=0.77, fontsize=9.0)
+    fig.subplots_adjust(left=0.075, right=0.985, top=0.81, bottom=0.18)
+    qk.place_top_legend(fig, ncol=5, y=1.01, fontsize=8.8)
     qk.export_figure(
         fig,
         FIG_DIR / "fig2",

@@ -37,7 +37,7 @@ def main() -> None:
     rng = np.random.default_rng(42)
     methods_a = [
         ("proposed", "Set-aware", qk.OI["blue"], -0.22, "o"),
-        ("point_mpc", "Point control", qk.OI["orange"], 0.0, "s"),
+        ("point_mpc", "Point control", qk.OI["slate"], 0.0, "s"),
         ("epiestim_core", "EpiEstim core", qk.OI["vermilion"], 0.22, "^"),
     ]
     for m_key, label, col, off, marker in methods_a:
@@ -54,18 +54,18 @@ def main() -> None:
     ax_a.axhline(0.85, color=qk.OI["purple"], linestyle="--", linewidth=1.0, label=r"$u_{\max} = 0.85$")
     ax_a.set_xticks(range(len(REGIME_ORDER)))
     ax_a.set_xticklabels(REGIME_SHORT, fontsize=9.0)
-    ax_a.set_ylabel("Selected constant action u", fontsize=9.5)
+    ax_a.set_ylabel("Selected constant action $u$", fontsize=9.5)
     ax_a.set_ylim(-0.06, 1.15)
     ax_a.set_title("(a) Per-Wave Selected Actions (Black Bar: Median)", fontsize=10.0, pad=7)
     qk.style_axes(ax_a, grid="")
     ax_a.grid(True, axis="y", linestyle=":", linewidth=0.65, alpha=0.45)
-    ax_a.legend(loc="lower center", bbox_to_anchor=(0.5, 1.13), ncol=2, frameon=True, framealpha=0.94, edgecolor="#CBD5E1", fontsize=8.8)
+    qk.place_panel_top_legend(ax_a, ncol=2, title_above=True, fontsize=8.5)
 
     ecdf_methods = [
-        ("proposed", "Set-aware (mean 11.31)", qk.OI["blue"], "-", 1.8),
-        ("point_mpc", "Point control (mean 1.75)", qk.OI["orange"], "--", 1.5),
-        ("epiestim_core", "EpiEstim core (mean 0.84)", qk.OI["vermilion"], ":", 1.6),
-        ("oracle", "Oracle (mean 1.19)", qk.OI["green"], "-.", 1.4),
+        ("proposed", "Set-aware (11.31)", qk.OI["blue"], "-", 1.8),
+        ("point_mpc", "Point (1.75)", qk.OI["slate"], "--", 1.5),
+        ("epiestim_core", "EpiEstim (0.84)", qk.OI["vermilion"], ":", 1.6),
+        ("oracle", "Oracle (1.19)", qk.OI["green"], "-.", 1.4),
     ]
     for m_key, label, col, ls, lw in ecdf_methods:
         costs = np.sort([float(r["intervention_cost"]) for r in method_rows if r["regime"] == "nominal" and r["method"] == m_key])
@@ -75,14 +75,14 @@ def main() -> None:
 
     ax_b.axvline(17.85, color=qk.OI["purple"], linestyle=(0, (3, 1, 1, 1)), linewidth=1.35, label="Always max (17.85)")
     ax_b.set_xlabel("21-day intervention cost (action-days)", fontsize=9.5)
-    ax_b.set_ylabel("Empirical CDF (n = 30 waves)", fontsize=9.5)
+    ax_b.set_ylabel("Empirical CDF ($n = 30$ waves)", fontsize=9.5)
     ax_b.set_xlim(-0.5, 19.2)
     ax_b.set_ylim(-0.04, 1.06)
     ax_b.set_title("(b) Nominal Intervention Cost Distribution", fontsize=10.0, pad=7)
     qk.style_axes(ax_b, grid="major")
-    ax_b.legend(loc="lower center", bbox_to_anchor=(0.5, 1.13), ncol=2, frameon=True, framealpha=0.94, edgecolor="#CBD5E1", fontsize=8.6)
+    qk.place_panel_top_legend(ax_b, ncol=2, title_above=True, fontsize=8.5)
 
-    fig.subplots_adjust(left=0.075, right=0.985, top=0.68, bottom=0.16)
+    fig.subplots_adjust(left=0.075, right=0.985, top=0.73, bottom=0.16)
     qk.export_figure(
         fig,
         FIG_DIR / "fig4",

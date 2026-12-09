@@ -46,27 +46,29 @@ def main() -> None:
     for idx, (s, nw, grp) in enumerate(zip(seasons, n_waves, groups)):
         lbl = grp if grp not in seen else None
         seen.add(grp)
-        ax_a.barh(
-            0.0,
-            1.0,
-            left=idx - 0.5,
-            height=0.52,
+        ax_a.bar(
+            idx,
+            nw,
+            width=0.66,
             color=grp_colors[grp],
             edgecolor="white",
-            linewidth=1.5,
+            linewidth=1.0,
             label=lbl,
+            zorder=3,
         )
-        ax_a.text(idx, 0.0, f"n = {nw}", ha="center", va="center", color="white", fontsize=8.8, fontweight="bold")
+        ax_a.text(idx, nw + 0.35, f"n={nw}", ha="center", va="bottom", color=qk.OI["black"], fontsize=8.5, fontweight="bold")
 
     ax_a.set_xticks(x_pos)
     ax_a.set_xticklabels(["'" + s[2:] for s in seasons], fontsize=8.5)
-    ax_a.set_yticks([])
-    ax_a.set_xlim(-0.55, len(seasons) - 0.45)
-    ax_a.set_ylim(-0.48, 0.65)
-    ax_a.set_xlabel("Chronological season (one partition per state\u2013season wave)", fontsize=9.2)
+    ax_a.set_yticks([0, 5, 10, 15])
+    ax_a.set_ylabel("State\u2013season waves ($n$)", fontsize=9.5)
+    ax_a.set_xlim(-0.6, len(seasons) - 0.4)
+    ax_a.set_ylim(0, 16.5)
+    ax_a.set_xlabel("Chronological season ('20\u2013'21 omitted)", fontsize=9.2)
     ax_a.set_title("(a) Locked Influenza Temporal Partition", fontsize=10.0, pad=7)
     qk.style_axes(ax_a, grid="")
-    ax_a.legend(loc="lower center", bbox_to_anchor=(0.5, 1.13), ncol=3, frameon=True, framealpha=0.94, edgecolor="#CBD5E1", fontsize=8.8)
+    ax_a.grid(True, axis="y", linestyle=":", linewidth=0.65, alpha=0.45)
+    qk.place_panel_top_legend(ax_a, ncol=3, title_above=True, fontsize=8.5)
 
     panel_b = [r for r in real_rows if r["panel"] == "B"]
     parts = [r["season_or_partition"] for r in panel_b]
@@ -90,14 +92,14 @@ def main() -> None:
 
     ax_b.set_xticks(xb)
     ax_b.set_xticklabels(["Development\n(60 waves)", "Validation\n(13 waves)"], fontsize=9.0)
-    ax_b.set_ylabel("Two-week hospitalization RMSE", fontsize=9.5)
+    ax_b.set_ylabel("Two-week hospitalization rate RMSE", fontsize=9.5)
     ax_b.set_ylim(0, 1.90)
     ax_b.set_title("(b) Forecast Calibration (95% Bootstrap CI)", fontsize=10.0, pad=7)
     qk.style_axes(ax_b, grid="")
     ax_b.grid(True, axis="y", linestyle=":", linewidth=0.65, alpha=0.45)
-    ax_b.legend(loc="lower center", bbox_to_anchor=(0.5, 1.13), ncol=2, frameon=True, framealpha=0.94, edgecolor="#CBD5E1", fontsize=8.8)
+    qk.place_panel_top_legend(ax_b, ncol=2, title_above=True, fontsize=8.5)
 
-    fig.subplots_adjust(left=0.055, right=0.985, top=0.75, bottom=0.18)
+    fig.subplots_adjust(left=0.072, right=0.985, top=0.78, bottom=0.18)
     qk.export_figure(
         fig,
         FIG_DIR / "fig5",
