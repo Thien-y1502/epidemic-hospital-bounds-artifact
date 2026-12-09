@@ -1,8 +1,8 @@
-# Calibrated Latent-Transmission Sets and Positive-System Hospitalization Bounds
+# Calibrated Latent-Transmission Sets and Positive-System Hospitalization Bounds for Partially Observed Epidemic Intervention
 
 **Public Reproducibility Code, Benchmark Data, and Publication Figure Artifact (`v1.0.0`)**
 
-Reproducibility archive, CSV provenance, and publication-grade figures for wave-level calibrated hospital-capacity verification under partial epidemic observability.
+Reproducible SEIHR comparison-envelope evaluation, paired exact McNemar statistics, 120-wave component ablation, and CDC/Delphi influenza interface.
 
 ## Repository Structure
 
